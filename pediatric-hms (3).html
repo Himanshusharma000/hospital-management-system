@@ -1857,63 +1857,33 @@ function genInvoice() {
 // ─────────────────────────────────────────────────────────
 function renderSystem() {
   const el = document.getElementById('contentArea');
-  el.innerHTML = `
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
-      <div class="card">
-        <div class="card-head"><div class="card-title">⚙️ Tech Stack</div></div>
-        <div class="card-body">
-          ${[['🐍','Django + DRF','Backend Framework','bg-sky'],['🐘','PostgreSQL 15','Primary Database','bg-lavender'],['⚡','Redis 7.0','Cache Layer','bg-rose'],['🦄','Gunicorn','WSGI Server (4 workers)','bg-mint'],['🔐','JWT Auth','Access + Refresh Tokens','bg-peach'],['🐳','Docker','Containerization','bg-sky'],['🚀','Render','Cloud Deployment','bg-yellow']].map(([icon,name,desc,cls])=>`
-            <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1.5px solid #f0f9ff">
-              <div style="display:flex;align-items:center;gap:10px">
-                <span style="font-size:20px">${icon}</span>
-                <div>
-                  <div style="font-weight:800;font-size:13px">${name}</div>
-                  <div style="font-size:11px;color:var(--text-mute)">${desc}</div>
-                </div>
-              </div>
-              <span class="badge ${cls}">Active</span>
-            </div>
-          `).join('')}
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-head"><div class="card-title">📊 Performance</div></div>
-        <div class="card-body">
-          <div class="alert alert-sky" style="margin-bottom:16px">⚡ Redis cache hit: <strong>94%</strong> — Dashboard 2ms vs 120ms DB</div>
-          ${[['API Response','18ms avg',90,'linear-gradient(90deg,#34d399,#10b981)'],['Cache Hit Rate','94%',94,'linear-gradient(90deg,#38bdf8,#0ea5e9)'],['DB Query Time','8ms avg',85,'linear-gradient(90deg,#fb923c,#f97316)'],['System Uptime','99.9%',100,'linear-gradient(90deg,#c4b5fd,#8b5cf6)']].map(([lbl,val,pct,bg])=>`
-            <div style="margin-bottom:16px">
-              <div style="display:flex;justify-content:space-between;margin-bottom:6px">
-                <span style="font-size:13px;font-weight:700">${lbl}</span>
-                <span style="font-size:13px;font-weight:800;color:var(--navy)">${val}</span>
-              </div>
-              <div class="pbar"><div class="pfill" style="width:${pct}%;background:${bg}"></div></div>
-            </div>
-          `).join('')}
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-head"><div class="card-title">🔐 Security</div></div>
-        <div class="card-body">
-          ${[['✅','JWT Authentication','Stateless token-based auth with refresh rotation'],['✅','Role-Based Access Control','Admin, Doctor, Patient permission scopes'],['✅','Environment Variables','Secrets stored in .env, never in source'],['✅','Debug = False','Production mode, no stack trace leaks'],['✅','SSL PostgreSQL','Encrypted DB connection'],['✅','CORS Protection','Allowed origins whitelist only']].map(([s,t,d])=>`
-            <div style="display:flex;gap:12px;padding:10px 0;border-bottom:1.5px solid #f0f9ff">
-              <span style="font-size:16px">${s}</span>
-              <div><div style="font-weight:800;font-size:13px">${t}</div><div style="font-size:12px;color:var(--text-mute)">${d}</div></div>
-            </div>
-          `).join('')}
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-head"><div class="card-title">🚀 Roadmap</div></div>
-        <div class="card-body">
-          ${[['🔄','Load Balancing','Nginx upstream, horizontal scale'],['🗄️','DB Read Replicas','Route reads to PostgreSQL replicas'],['⚡','Redis Clustering','Multi-node cache for HA'],['📧','Celery Tasks','Email alerts, PDF generation'],['🌐','CDN Integration','CloudFront for static assets']].map(([icon,t,d])=>`
-            <div style="display:flex;gap:12px;padding:10px 0;border-bottom:1.5px solid #f0f9ff">
-              <span style="font-size:22px">${icon}</span>
-              <div><div style="font-weight:800;font-size:13px">${t}</div><div style="font-size:12px;color:var(--text-mute)">${d}</div></div>
-            </div>
-          `).join('')}
-        </div>
-      </div>
-    </div>`;
+  const rows = [
+    ['Frontend', 'Single-page HTML, CSS and JavaScript', 'Present'],
+    ['Backend API', 'No server API is connected in this repository', 'Not implemented'],
+    ['Database', 'No hospital database is connected', 'Not implemented'],
+    ['Authentication', 'Demo role selection only; not secure authentication', 'Prototype only'],
+    ['Record storage', 'Demo data is held in browser JavaScript state', 'Demo data'],
+    ['Performance metrics', 'No benchmark or uptime monitoring is configured', 'Not measured'],
+    ['Deployment', 'No production deployment is verified', 'Not verified']
+  ];
+  el.innerHTML =
+    '<div class="card">' +
+      '<div class="card-head"><div class="card-title">Prototype Information</div></div>' +
+      '<div class="card-body">' +
+        '<div class="alert alert-sky" style="margin-bottom:16px">' +
+          'This repository is a browser-only demonstration interface. The status below describes the code in this repository, not a live hospital system.' +
+        '</div>' +
+        rows.map(function (row) {
+          return '<div style="display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--border)">' +
+            '<div><div style="font-weight:800;font-size:13px">' + row[0] + '</div>' +
+            '<div style="font-size:12px;color:var(--text-soft)">' + row[1] + '</div></div>' +
+            '<span class="badge bg-yellow">' + row[2] + '</span></div>';
+        }).join('') +
+        '<p style="margin-top:16px;font-size:12px;color:var(--text-soft);line-height:1.6">' +
+          'Do not enter real patient data or use this prototype for clinical, billing or operational decisions. A production system would require a reviewed backend, database, authentication, authorization, audit logging, privacy controls and security testing.' +
+        '</p>' +
+      '</div>' +
+    '</div>';
 }
 
 // ─────────────────────────────────────────────────────────
